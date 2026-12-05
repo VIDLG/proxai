@@ -105,8 +105,10 @@ proxy = "local"
 # compatible: repair measured provider omissions before identity forwarding or
 # cross-protocol translation. Current repairs include required-nullable response
 # fields (including Chat stream choices[].finish_reason), bare Anthropic
-# message_start events, MiniMax thinking blocks without signatures, and GLM 5.1
-# partial server_tool_use counters.
+# message_start events, MiniMax thinking blocks without signatures, GLM 5.1
+# partial server_tool_use counters, and MiniMax Responses payloads that omit
+# output_text logprobs, report null tools or usage, echo function tools without
+# strict, or use Anthropic-style service_tier spelling.
 compatibility = "strict"
 read_idle_timeout_secs = 120
 

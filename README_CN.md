@@ -40,7 +40,9 @@ OpenAI Chat wire types 仍严格对齐 OpenAPI schema。Zed Responses 请求历�
 schema-required `id` 的 reasoning summary item，以及 message image 省略的 `detail`
 默认值，同时保持官方 Responses wire types 不变。在 provider compatibility 模式下，
 ProxAI 还会修复已测量到的上游缺失字段，例如 MiniMax Chat 流式 chunk
-缺少 required-nullable `choices[].finish_reason`。ProxAI 也会接受 Bedrock Mantle
+缺少 required-nullable `choices[].finish_reason`，以及 MiniMax Responses 载荷
+省略 `output_text` 的 `logprobs`、`tools`/`usage` 为 null、回显 function tool
+时缺少 `strict`、或把 `service_tier` 写成 Anthropic 的 `standard`。ProxAI 也会接受 Bedrock Mantle
 坐标可缺省的 `response.reasoning.delta/done` 事件，而不伪造 Responses item
 身份。Redacted 或 encrypted reasoning 不会伪装成普通可见正文。
 

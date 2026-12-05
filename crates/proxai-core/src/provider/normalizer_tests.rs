@@ -62,6 +62,28 @@ fn strict_mode_preserves_provider_payloads() {
 }
 
 #[test]
+fn strict_mode_preserves_responses_payloads() {
+    let payload = json!({
+        "tools": null,
+        "output": [{
+            "type": "message",
+            "content": [{"type": "output_text", "text": "hello"}]
+        }]
+    });
+
+    let normalized = normalize_provider_response(
+        ProviderBehavior::new(
+            ProviderProtocol::OpenaiResponses,
+            ProviderCompatibility::Strict,
+        ),
+        payload.clone(),
+        &NoopObserver,
+    );
+
+    assert_eq!(normalized, payload);
+}
+
+#[test]
 fn compatible_mode_normalizes_structured_stream_events() {
     let event = StreamEvent::message(json!({
         "type": "message_delta",
@@ -143,7 +165,7 @@ fn compatible_chat_response_repair_emits_typed_provider_observation() {
 }
 
 #[test]
-fn compatible_responses_usage_repair_emits_typed_provider_observation() {
+fn compatible_responses_repair_emits_typed_provider_observation() {
     let observations = RecordingObserver::default();
     let recorded = observations.values.clone();
     let event = StreamEvent::message(json!({
@@ -174,7 +196,35 @@ fn compatible_responses_usage_repair_emits_typed_provider_observation() {
         [Observation::Provider(
             ProviderObservation::ResponseAdapted {
                 phase: ProviderResponsePhase::Streaming,
-                adaptation: ProviderResponseAdaptation::OpenaiResponsesUsageShape,
+                adaptation: ProviderResponseAdaptation::OpenaiResponsesStreamEvent,
+                ..
+            }
+        )]
+    ));
+}
+
+#[test]
+fn compatible_responses_response_repair_emits_typed_provider_observation() {
+    let observations = RecordingObserver::default();
+    let recorded = observations.values.clone();
+    let payload = json!({"tools": null});
+
+    let normalized = normalize_provider_response(
+        ProviderBehavior::new(
+            ProviderProtocol::OpenaiResponses,
+            ProviderCompatibility::Compatible,
+        ),
+        payload,
+        &observations,
+    );
+
+    assert_eq!(normalized["tools"], json!([]));
+    assert!(matches!(
+        recorded.lock().unwrap().as_slice(),
+        [Observation::Provider(
+            ProviderObservation::ResponseAdapted {
+                phase: ProviderResponsePhase::NonStreaming,
+                adaptation: ProviderResponseAdaptation::OpenaiResponsesShape,
                 ..
             }
         )]

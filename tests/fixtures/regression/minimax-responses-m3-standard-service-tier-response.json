@@ -1,0 +1,57 @@
+{
+  "id": "07631d18f81b3ad2dad08347dd72ba74",
+  "object": "response",
+  "created_at": 1796467224,
+  "model": "MiniMax-M3",
+  "status": "completed",
+  "output": [
+    {
+      "id": "07631d18f81b3ad2dad08347dd72ba74_msg",
+      "type": "message",
+      "status": "completed",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "output_text",
+          "text": "9.9 is bigger than 9.11.\n\nTo compare decimals, align the decimal places: **9.90 > 9.11**, since 90 hundredths is greater than 11 hundredths.",
+          "annotations": []
+        }
+      ]
+    }
+  ],
+  "output_text": "9.9 is bigger than 9.11.\n\nTo compare decimals, align the decimal places: **9.90 > 9.11**, since 90 hundredths is greater than 11 hundredths.",
+  "usage": {
+    "input_tokens": 193,
+    "output_tokens": 44,
+    "total_tokens": 237,
+    "input_tokens_details": {
+      "cached_tokens": 192
+    }
+  },
+  "error": null,
+  "incomplete_details": null,
+  "instructions": null,
+  "metadata": {},
+  "tools": null,
+  "tool_choice": "auto",
+  "temperature": 1,
+  "top_p": 0.95,
+  "text": {
+    "format": {
+      "type": "text"
+    }
+  },
+  "reasoning": {
+    "effort": null,
+    "summary": null
+  },
+  "max_output_tokens": 512,
+  "max_tool_calls": null,
+  "parallel_tool_calls": true,
+  "previous_response_id": null,
+  "conversation": null,
+  "store": false,
+  "service_tier": "standard",
+  "safety_identifier": null,
+  "truncation": "disabled"
+}

@@ -1,0 +1,24 @@
+event: response.created
+data: {"type":"response.created","sequence_number":0,"response":{"id":"07631c1676e27cc215927dafd5c1789d","object":"response","created_at":1796466966,"model":"MiniMax-M4","status":"in_progress","output":[],"output_text":null,"usage":null,"error":null,"incomplete_details":null,"instructions":null,"metadata":{},"tools":[{"type":"function","name":"get_weather","description":"Get current weather for a city","parameters":{"type": "object", "properties": {"city": {"type": "string"}}, "required": ["city"]}}],"tool_choice":"auto","temperature":1,"top_p":0.95,"text":{"format":{"type":"text"}},"reasoning":{"effort":"low","summary":null},"max_output_tokens":512,"max_tool_calls":null,"parallel_tool_calls":true,"previous_response_id":null,"conversation":null,"store":false,"service_tier":null,"safety_identifier":null,"truncation":"disabled"}}
+
+event: response.in_progress
+data: {"type":"response.in_progress","sequence_number":1,"response":{"id":"07631c1676e27cc215927dafd5c1789d","object":"response","created_at":1796466966,"model":"MiniMax-M4","status":"in_progress","output":[],"output_text":null,"usage":null,"error":null,"incomplete_details":null,"instructions":null,"metadata":{},"tools":[{"type":"function","name":"get_weather","description":"Get current weather for a city","parameters":{"type": "object", "properties": {"city": {"type": "string"}}, "required": ["city"]}}],"tool_choice":"auto","temperature":1,"top_p":0.95,"text":{"format":{"type":"text"}},"reasoning":{"effort":"low","summary":null},"max_output_tokens":512,"max_tool_calls":null,"parallel_tool_calls":true,"previous_response_id":null,"conversation":null,"store":false,"service_tier":null,"safety_identifier":null,"truncation":"disabled"}}
+
+event: response.output_item.added
+data: {"type":"response.output_item.added","sequence_number":2,"item":{"id":"07631c1676e27cc215927dafd5c1789d_fc_0","type":"function_call","status":"in_progress","call_id":"call_function_4a50ywmwb1p3_1","name":"get_weather","arguments":""},"output_index":0}
+
+event: response.function_call_arguments.delta
+data: {"type":"response.function_call_arguments.delta","sequence_number":3,"output_index":0,"item_id":"07631c1676e27cc215927dafd5c1789d_fc_0","delta":"{\"city\": "}
+
+event: response.function_call_arguments.delta
+data: {"type":"response.function_call_arguments.delta","sequence_number":4,"output_index":0,"item_id":"07631c1676e27cc215927dafd5c1789d_fc_0","delta":"\"Paris\"}"}
+
+event: response.function_call_arguments.done
+data: {"type":"response.function_call_arguments.done","sequence_number":5,"output_index":0,"item_id":"07631c1676e27cc215927dafd5c1789d_fc_0","name":"get_weather","arguments":"{\"city\": \"Paris\"}"}
+
+event: response.output_item.done
+data: {"type":"response.output_item.done","sequence_number":6,"item":{"id":"07631c1676e27cc215927dafd5c1789d_fc_0","type":"function_call","status":"completed","call_id":"call_function_4a50ywmwb1p3_1","name":"get_weather","arguments":"{\"city\": \"Paris\"}"},"output_index":0}
+
+event: response.completed
+data: {"type":"response.completed","sequence_number":7,"response":{"id":"07631c1676e27cc215927dafd5c1789d","object":"response","created_at":1796466966,"model":"MiniMax-M4","status":"completed","output":[{"id":"07631c1676e27cc215927dafd5c1789d_fc_0","type":"function_call","status":"completed","call_id":"call_function_4a50ywmwb1p3_1","name":"get_weather","arguments":"{\"city\": \"Paris\"}"}],"output_text":null,"usage":{"input_tokens":439,"output_tokens":28,"total_tokens":467,"input_tokens_details":{"cached_tokens":436}},"error":null,"incomplete_details":null,"instructions":null,"metadata":{},"tools":[{"type":"function","name":"get_weather","description":"Get current weather for a city","parameters":{"type": "object", "properties": {"city": {"type": "string"}}, "required": ["city"]}}],"tool_choice":"auto","temperature":1,"top_p":0.95,"text":{"format":{"type":"text"}},"reasoning":{"effort":"low","summary":null},"max_output_tokens":512,"max_tool_calls":null,"parallel_tool_calls":true,"previous_response_id":null,"conversation":null,"store":false,"service_tier":null,"safety_identifier":null,"truncation":"disabled"}}
+

@@ -45,7 +45,10 @@ output envelopes, id-less reasoning summary items, and omitted message-image
 `detail` defaults while keeping the official Responses wire types unchanged. In
 provider compatibility mode,
 ProxAI also repairs measured upstream omissions such as MiniMax Chat streaming
-chunks without required-nullable `choices[].finish_reason`. It also accepts
+chunks without required-nullable `choices[].finish_reason` and MiniMax Responses
+payloads that omit `output_text` `logprobs`, report `tools`/`usage` as null, echo
+function tools without `strict`, or spell `service_tier` as Anthropic's
+`standard`. It also accepts
 Bedrock Mantle's coordinate-optional `response.reasoning.delta/done` events
 without inventing Responses item identities. Redacted or encrypted reasoning is
 never exposed as ordinary visible content.

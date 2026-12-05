@@ -1,0 +1,69 @@
+{
+  "id": "07631c1223b7fd15f3554a4cb2e9795f",
+  "object": "response",
+  "created_at": 1796466962,
+  "model": "MiniMax-M4",
+  "status": "completed",
+  "output": [
+    {
+      "id": "07631c1223b7fd15f3554a4cb2e9795f_fc_0",
+      "type": "function_call",
+      "status": "completed",
+      "call_id": "call_function_qewyfsznf2rw_1",
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+    }
+  ],
+  "output_text": null,
+  "usage": {
+    "input_tokens": 439,
+    "output_tokens": 28,
+    "total_tokens": 467,
+    "input_tokens_details": {
+      "cached_tokens": 436
+    }
+  },
+  "error": null,
+  "incomplete_details": null,
+  "instructions": null,
+  "metadata": {},
+  "tools": [
+    {
+      "type": "function",
+      "name": "get_weather",
+      "description": "Get current weather for a city",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "city"
+        ]
+      }
+    }
+  ],
+  "tool_choice": "auto",
+  "temperature": 1,
+  "top_p": 0.95,
+  "text": {
+    "format": {
+      "type": "text"
+    }
+  },
+  "reasoning": {
+    "effort": "low",
+    "summary": null
+  },
+  "max_output_tokens": 512,
+  "max_tool_calls": null,
+  "parallel_tool_calls": true,
+  "previous_response_id": null,
+  "conversation": null,
+  "store": false,
+  "service_tier": null,
+  "safety_identifier": null,
+  "truncation": "disabled"
+}

@@ -44,7 +44,7 @@ pub(crate) fn normalize_provider_response(
         ),
         ProviderProtocol::OpenaiResponses => (
             response::openai_responses::normalize_response_payload(payload),
-            ProviderResponseAdaptation::OpenaiResponsesUsageShape,
+            ProviderResponseAdaptation::OpenaiResponsesShape,
         ),
         ProviderProtocol::OpenaiChatCompletions => (
             response::openai_chat_completions::normalize_response_payload(payload),
@@ -98,7 +98,7 @@ pub fn normalize_provider_stream_event(
         }
         ProviderProtocol::OpenaiResponses => {
             event.data = response::openai_responses::normalize_stream_event_payload(event.data);
-            ProviderResponseAdaptation::OpenaiResponsesUsageShape
+            ProviderResponseAdaptation::OpenaiResponsesStreamEvent
         }
     };
     if event.data != original_data || event.event_type != original_event_type {

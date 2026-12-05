@@ -1,0 +1,57 @@
+{
+  "id": "07631c1148e0cd8ec16e28fbca2d0dc2",
+  "object": "response",
+  "created_at": 1796466961,
+  "model": "MiniMax-M4",
+  "status": "completed",
+  "output": [
+    {
+      "id": "07631c1148e0cd8ec16e28fbca2d0dc2_msg",
+      "type": "message",
+      "status": "completed",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "output_text",
+          "text": "9.9 is bigger than 9.11 because 9.9 = 9.90, and 9.90 is greater than 9.11.",
+          "annotations": []
+        }
+      ]
+    }
+  ],
+  "output_text": "9.9 is bigger than 9.11 because 9.9 = 9.90, and 9.90 is greater than 9.11.",
+  "usage": {
+    "input_tokens": 215,
+    "output_tokens": 35,
+    "total_tokens": 250,
+    "input_tokens_details": {
+      "cached_tokens": 192
+    }
+  },
+  "error": null,
+  "incomplete_details": null,
+  "instructions": null,
+  "metadata": {},
+  "tools": null,
+  "tool_choice": "auto",
+  "temperature": 1,
+  "top_p": 0.95,
+  "text": {
+    "format": {
+      "type": "text"
+    }
+  },
+  "reasoning": {
+    "effort": "low",
+    "summary": null
+  },
+  "max_output_tokens": 512,
+  "max_tool_calls": null,
+  "parallel_tool_calls": true,
+  "previous_response_id": null,
+  "conversation": null,
+  "store": false,
+  "service_tier": null,
+  "safety_identifier": null,
+  "truncation": "disabled"
+}

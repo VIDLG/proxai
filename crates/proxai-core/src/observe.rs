@@ -63,7 +63,8 @@ pub enum ProviderResponseAdaptation {
     AnthropicMessagesStreamEvent,
     OpenaiChatCompletionsShape,
     OpenaiChatCompletionsStreamEvent,
-    OpenaiResponsesUsageShape,
+    OpenaiResponsesShape,
+    OpenaiResponsesStreamEvent,
 }
 
 /// Core pipeline phase in which a translation observation was emitted.
