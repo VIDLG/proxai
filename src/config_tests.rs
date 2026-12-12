@@ -2,7 +2,10 @@ use super::*;
 use crate::AppState;
 use crate::protocol::{ProviderProtocol, RequestProtocol};
 use std::fs;
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
+
+static CONFIG_PATH_COUNTER: AtomicU64 = AtomicU64::new(0);
 
 #[test]
 fn loads_config_file_with_providers_and_routes() {
@@ -430,5 +433,12 @@ fn unique_config_path() -> PathBuf {
         .duration_since(UNIX_EPOCH)
         .unwrap()
         .as_nanos();
-    std::env::temp_dir().join(format!("proxai-config-{}-{nanos}.toml", std::process::id()))
+    // `SystemTime` resolves to microseconds on macOS, so parallel tests can land on
+    // the same nanosecond and overwrite each other's config file mid-load. The
+    // counter keeps each test's temp path unique regardless of clock resolution.
+    let counter = CONFIG_PATH_COUNTER.fetch_add(1, Ordering::Relaxed);
+    std::env::temp_dir().join(format!(
+        "proxai-config-{}-{nanos}-{counter}.toml",
+        std::process::id()
+    ))
 }

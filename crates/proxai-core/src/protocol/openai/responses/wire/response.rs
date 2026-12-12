@@ -174,12 +174,8 @@ pub struct Response {
     pub top_logprobs: OptionalNullable<u8>,
     pub temperature: RequiredNullable<f32>,
     pub top_p: RequiredNullable<f32>,
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "deserialize_present"
-    )]
-    pub user: Option<String>,
+    #[serde(default, skip_serializing_if = "OptionalNullable::is_missing")]
+    pub user: OptionalNullable<String>,
     #[serde(default, skip_serializing_if = "OptionalNullable::is_missing")]
     pub safety_identifier: OptionalNullable<String>,
     #[serde(default, skip_serializing_if = "OptionalNullable::is_missing")]

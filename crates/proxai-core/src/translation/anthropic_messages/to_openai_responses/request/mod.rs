@@ -85,7 +85,7 @@ pub(super) fn translate_request(
             .and_then(|number| number.as_f64().map(|value| value as f32))
             .into(),
         truncation: None.into(),
-        user: None,
+        user: None.into(),
     })
 }
 

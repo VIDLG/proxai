@@ -337,12 +337,8 @@ pub struct CreateChatCompletionRequest {
     pub temperature: OptionalNullable<f32>,
     #[serde(default, skip_serializing_if = "OptionalNullable::is_missing")]
     pub top_p: OptionalNullable<f32>,
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "deserialize_present"
-    )]
-    pub user: Option<String>,
+    #[serde(default, skip_serializing_if = "OptionalNullable::is_missing")]
+    pub user: OptionalNullable<String>,
     #[serde(default, skip_serializing_if = "OptionalNullable::is_missing")]
     pub safety_identifier: OptionalNullable<String>,
     #[serde(default, skip_serializing_if = "OptionalNullable::is_missing")]

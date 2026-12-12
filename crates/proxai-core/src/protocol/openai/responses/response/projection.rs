@@ -91,7 +91,7 @@ impl From<&Response> for ResponseProjection {
             top_logprobs: response.top_logprobs.into_non_null(),
             top_p: response.top_p.as_non_null().copied(),
             truncation: response.truncation.into_non_null(),
-            user: response.user.clone(),
+            user: response.user.clone().into_non_null(),
             usage: response.usage,
         }
     }

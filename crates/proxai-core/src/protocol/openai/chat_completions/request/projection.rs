@@ -100,7 +100,7 @@ impl From<CreateChatCompletionRequest> for RequestProjection {
             parallel_tool_calls: request.parallel_tool_calls,
             safety_identifier: request.safety_identifier.into_non_null(),
             prompt_cache_key,
-            user: request.user,
+            user: request.user.into_non_null(),
             metadata: request.metadata.into_non_null(),
         }
     }

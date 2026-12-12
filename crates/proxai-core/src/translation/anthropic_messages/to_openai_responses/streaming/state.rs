@@ -144,7 +144,7 @@ impl StreamingState {
             top_logprobs: None.into(),
             top_p: None.into(),
             truncation: None.into(),
-            user: None,
+            user: None.into(),
             usage: Some(ResponseUsage::from(&self.usage)),
         }
     }

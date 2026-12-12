@@ -114,7 +114,7 @@ pub(super) fn translate_request(
             functions: None,
             safety_identifier: safety_identifier.into(),
             prompt_cache_key: None.into(),
-            user: None,
+            user: None.into(),
             metadata: metadata.into(),
         },
         extensions,

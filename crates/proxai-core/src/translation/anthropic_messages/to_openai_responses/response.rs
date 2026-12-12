@@ -66,7 +66,7 @@ pub(super) fn translate_response(
         top_logprobs: None.into(),
         top_p: None.into(),
         truncation: None.into(),
-        user: None,
+        user: None.into(),
         usage: Some((&message.usage).into()),
     })
 }

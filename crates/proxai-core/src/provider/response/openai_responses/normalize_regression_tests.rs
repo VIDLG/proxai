@@ -22,6 +22,9 @@ const M3_RESPONSE_FIXTURE: &str = include_str!(
 const M3_STREAM_FIXTURE: &str = include_str!(
     "../../../../../../tests/fixtures/regression/minimax-responses-m3-standard-service-tier-stream.sse"
 );
+const NULL_USER_FIXTURE: &str = include_str!(
+    "../../../../../../tests/fixtures/regression/openai-responses-null-user-response.json"
+);
 
 fn fixture_json(fixture: &str) -> Value {
     serde_json::from_str(fixture).expect("fixture must be JSON")
@@ -129,4 +132,27 @@ fn regression_minimax_responses_m3_standard_service_tier() {
             "normalized real-world Responses stream event should match the official wire model",
         );
     }
+}
+
+// Trigger: GPT-6.3 Astra Responses payloads report the deprecated attribution field
+// as `user: null`. Symptom: Chat inbound requests routed to the Responses provider
+// failed with `500 failed to deserialize OpenAI Responses response payload at JSON
+// path user: invalid type: null, expected a string`, because the wire field read
+// `user` through `deserialize_present` and rejected the schema-legal null.
+// Provenance: local Zed/proxai request against GPT-6.3 Astra on 2026-12-12; prompt is
+// synthetic and the response id is upstream-issued.
+#[test]
+fn regression_openai_responses_null_user_payload() {
+    let fixture = fixture_json(NULL_USER_FIXTURE);
+    assert!(fixture["user"].is_null(), "fixture must carry `user: null`");
+
+    let normalized = normalize_response_payload(fixture);
+    assert_eq!(normalized["user"], Value::Null);
+
+    let response = serde_json::from_value::<Response>(normalized)
+        .expect("Responses payload with `user: null` should match the official wire model");
+    assert!(
+        response.user.is_null(),
+        "an explicit null user stays a present null on the wire model"
+    );
 }
