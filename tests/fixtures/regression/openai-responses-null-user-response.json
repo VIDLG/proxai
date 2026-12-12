@@ -1,0 +1,38 @@
+{
+  "id": "resp_028c425541f2c909016b1ca5a9aab087d0879e21a9f27488cf",
+  "object": "response",
+  "created_at": 1797039529,
+  "completed_at": 1797039532,
+  "model": "gpt-6.3-astra",
+  "status": "completed",
+  "output": [
+    {
+      "id": "msg_028c425541f2c909016b1ca5ac627487d08a7d0bd80cf72cc8",
+      "type": "message",
+      "role": "assistant",
+      "status": "completed",
+      "phase": "final_answer",
+      "content": [
+        {
+          "type": "output_text",
+          "text": "Hey! What are we working on today?",
+          "annotations": [],
+          "logprobs": []
+        }
+      ]
+    }
+  ],
+  "output_text": "Hey! What are we working on today?",
+  "error": null,
+  "incomplete_details": null,
+  "instructions": null,
+  "metadata": {},
+  "tools": [],
+  "tool_choice": "auto",
+  "parallel_tool_calls": true,
+  "temperature": 1,
+  "top_p": 1,
+  "truncation": "disabled",
+  "service_tier": "default",
+  "user": null
+}

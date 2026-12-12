@@ -260,7 +260,7 @@ impl StreamingState {
             top_logprobs: None.into(),
             top_p: None.into(),
             truncation: None.into(),
-            user: None,
+            user: None.into(),
             usage: Some(ResponseUsage {
                 input_tokens,
                 input_tokens_details: InputTokenDetails {

@@ -1128,6 +1128,55 @@ pub(super) async fn spawn_chat_to_minimax_m3_responses_shim(
     .await
 }
 
+pub(super) async fn spawn_chat_to_openai_responses_shim(
+    upstream_address: SocketAddr,
+) -> SocketAddr {
+    spawn_shim_with_routes(
+        upstream_address,
+        proxai::protocol::ProviderProtocol::OpenaiResponses,
+        vec![proxai::config::RouteRule {
+            name: None,
+            request_protocol: Some(proxai::protocol::RequestProtocol::OpenaiChatCompletions),
+            match_kind: proxai::config::ModelMatchKind::Glob,
+            model_pattern: "*".to_string(),
+            provider: "openai_default".to_string(),
+            upstream_model: None,
+        }],
+    )
+    .await
+}
+
+/// Serves a real GPT-6.3 Astra Responses payload that reports `"user": null`.
+pub(super) async fn spawn_null_user_responses_upstream(capture: Arc<Capture>) -> SocketAddr {
+    const RESPONSE_FIXTURE: &str =
+        include_str!("../fixtures/regression/openai-responses-null-user-response.json");
+
+    async fn handler(
+        State(capture): State<Arc<Capture>>,
+        uri: axum::http::Uri,
+        body: String,
+    ) -> Response<Body> {
+        let payload = serde_json::from_str::<Value>(&body).unwrap();
+        capture.payloads.lock().await.push(payload);
+        capture.paths.lock().await.push(uri.to_string());
+        Response::builder()
+            .status(StatusCode::OK)
+            .header("content-type", "application/json")
+            .body(Body::from(RESPONSE_FIXTURE))
+            .unwrap()
+    }
+
+    let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let address = listener.local_addr().unwrap();
+    let app = axum::Router::new()
+        .route("/v1/responses", post(handler))
+        .with_state(capture);
+    tokio::spawn(async move {
+        axum::serve(listener, app).await.unwrap();
+    });
+    address
+}
+
 /// Serves real MiniMax Responses payloads that omit required wire fields
 /// (`output_text` `logprobs`, null `tools`, echoed tool `strict`, usage details).
 pub(super) async fn spawn_minimax_responses_upstream(capture: Arc<Capture>) -> SocketAddr {
